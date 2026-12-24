@@ -10,10 +10,10 @@ const RACK = rack(), N = RACK.length + 1, X = new Float64Array(N), Y = new Float
 export function play(pos, aim, speed, film = null) {
   for (let i = 0; i < N - 1; i++) { X[i] = RACK[i][0]; Y[i] = RACK[i][1]; U[i] = V[i] = 0; IN[i] = 1; }
   const s = N - 1, [sin, cos] = turn(aim), knocks = film ? [] : null; X[s] = pos * SIDE; Y[s] = LINE; U[s] = speed * sin; V[s] = speed * cos; IN[s] = 1;
-  const fell = []; let t = 0, shot = 0, hits = 0;
+  const fell = []; let t = 0, shot = 0, hits = 0; const still = () => Float32Array.from({ length: N * 2 }, (_, k) => IN[k >> 1] ? (k & 1 ? Y : X)[k >> 1] : NaN);
   for (let guard = 0; guard < 40000; guard++) {
     let top = 0; for (let i = 0; i < N; i++) if (IN[i]) { const q = U[i] * U[i] + V[i] * V[i]; if (q > top) top = q; }
-    if (film && t >= shot) { film.push(Float32Array.from({ length: N * 2 }, (_, k) => IN[k >> 1] ? (k & 1 ? Y : X)[k >> 1] : NaN)); shot += 1 / 60; }
+    if (film && t >= shot) { film.push(still()); shot += 1 / 60; }
     if (top === 0) break;
     // the powder slows everybody: half of it now, the rest once we know how long this step was
     for (let i = 0; i < N; i++) if (U[i] !== 0 || V[i] !== 0) { const v = Math.sqrt(U[i] * U[i] + V[i] * V[i]), k = v <= DRAG * TICK / 2 ? 0 : 1 - DRAG * TICK / 2 / v; U[i] *= k; V[i] *= k; }
@@ -28,6 +28,7 @@ export function play(pos, aim, speed, film = null) {
     if (b === -2) U[a] *= -WALL; else if (b === -3) V[a] *= -WALL; else if (b === -4) { IN[a] = 0; U[a] = V[a] = 0; fell.push([a, t, X[a], Y[a]]); }
     else if (b >= 0) { const ma = a === s ? MS : M, mb = b === s ? MS : M; let nx = X[b] - X[a], ny = Y[b] - Y[a]; const l = Math.sqrt(nx * nx + ny * ny); nx /= l; ny /= l; const near = (U[b] - U[a]) * nx + (V[b] - V[a]) * ny; if (near < 0) { const p = -(1 + BOUNCE) * near * ma * mb / (ma + mb); U[a] -= p / ma * nx; V[a] -= p / ma * ny; U[b] += p / mb * nx; V[b] += p / mb * ny; hits++; if (knocks) knocks.push([t, -near]); } }
   }
+  if (film) for (let k = 0; k < 14; k++) film.push(still()); // a moment longer, so the last man has time to drop out of sight
   let white = 0, black = 0, queen = 0, foul = 0; for (const [i] of fell) if (i === s) foul = 1; else if (i === 0) queen = 1; else if (RACK[i][2] === 1) white++; else black++;
   return { white, black, queen, foul, men: white + black + queen, time: t, hits, fell, knocks };
 }

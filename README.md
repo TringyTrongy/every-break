@@ -8,7 +8,7 @@ Every opening shot in carrom, played to the end and turned into one picture. Aim
 
 ## What you can do
 
-- Tap a dot, or pull on the board to aim and let go.
+- Tap a dot, or drag from the striker towards the men and let go.
 - Ask for the best break, and then for the steadiest one, which forgives a shaky hand.
 - Look 8 times closer, as often as you like. In the hard-hit part of the picture, about half of the neighbouring dots still disagree at 512 times.
 - Move the striker along the line. The whole picture is worked out again.
@@ -16,18 +16,19 @@ Every opening shot in carrom, played to the end and turned into one picture. Aim
 
 ## What I found
 
-With the striker in the middle, on the full picture of 153,600 dots:
-
 | | Aim | Sinks | With a hand off by up to 1° | Striker lost |
 |---|---|---|---|---|
-| Best dot | 14.9° off straight, 6.6 m/s | 6 | 1.9 on average | 10% |
-| Steadiest | 3.1° off straight, 6.7 m/s | 2 | 1.6 on average | 0.5% |
+| Best dot, striker in the middle | 14.9° off straight, 6.6 m/s | 6 | 1.8 on average | 10% |
+| Dead straight, striker in the middle | 0°, 7 m/s | 0 to 6, it varies | 2.1 on average | 0.5% |
+| Striker halfway along its line | 20° back towards the men, 7 m/s | 0 to 8, it varies | 3.1 on average | 1.3% |
 
-The averages are from 4,000 shots each, with aim off by up to one degree and power by up to 5%.
+The averages are from 8,000 shots each, with aim off by up to one degree and power by up to 5%. A lost striker counts as nothing sunk. I searched aims half a degree apart from the middle and the halfway spot, and one degree apart at seven other spots. Anywhere from about a third to four fifths of the way along the line there is an aim that averages close to 3.
+
+**Best break** takes the brightest dot. **Steadiest break** picks up to 28 promising spots from the picture, tries each 400 times with a shaky hand, and tries the best six 2,000 times more. Then it plays one shot from that spot that sinks about the average.
 
 ## How it works
 
-The board does not move in small steps and hope for the best. For every moment the code works out what happens next (two men meet, somebody reaches the frame, somebody reaches a pocket) and goes to exactly that time. The powder slows everything at the same rate.
+The board does not move in small steps and hope for the best. For every moment the code works out what happens next (two men meet, somebody reaches the frame, somebody reaches a pocket) and goes to that time. The powder slows everything at the same rate.
 
 - `src/carrom.js`: the board and the physics. It has its own sine and cosine, so that every browser gets the same digits and a shared link plays the same shot.
 - `src/map.js`: which dots to play next, the colours, best and steadiest.
@@ -44,7 +45,9 @@ My first version moved in fixed steps and dealt with touching men in list order.
 - Sizes and weights follow Wikipedia's [carrom](https://en.wikipedia.org/wiki/Carrom) page. The pocket size (4.45 cm), the powder (1.1 m/s lost every second), the bounce of men and frame, the base lines, and 7 m/s as the hardest shot are my own choices.
 - The men start 0.2 mm apart. Set them 0.05 mm apart and the averages move by up to about a quarter, so how you stack them matters.
 - No rules beyond the break: no covering the queen, no fouls except losing the striker.
-- Phones play a smaller picture (38,400 dots).
+- Phones, and computers with fewer than eight processor threads, play a smaller picture (38,400 dots).
+- A perfectly straight shot from the middle reaches two men at exactly the same moment. The code has to take one of them first, so that one shot comes out lopsided. No dot in the picture is perfectly straight.
+- The slowing is worked out in steps of 1/240 of a second, so the time of a knock is very slightly off.
 - Checked in Chromium on a PC. Not on a real phone, not with a screen reader, not against a real board.
 
 ## Run it
@@ -54,7 +57,7 @@ node serve.js
 npm test
 ```
 
-Nine tests. Among them: mirrored shots end the same, no two men overlap, nobody gains energy, and a lone striker stops where the powder says it should.
+Ten tests. Among them: 150 random shots end the same as their mirror images, men never overlap by more than 0.03 mm and never carry more energy than the striker brought (six shots, checked sixty times a second), and a lone striker stops where the powder says it should.
 
 ## Credits
 

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Every Break: a map of carrom's opening shot</title>
+<meta name="description" content="Every opening shot in carrom, played out and turned into one picture."><meta name="theme-color" content="#cfe0b0">
+<meta property="og:title" content="Every Break"><meta property="og:description" content="Every opening shot in carrom, played out and turned into one picture."><meta property="og:image" content="https://tringytrongy.github.io/every-break/media/card.png"><meta property="og:url" content="https://tringytrongy.github.io/every-break/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg"><link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><h1>Every Break</h1><p>Each dot in the picture is one opening shot in carrom, played to the end. Brighter dots sink more. Tap one to watch it.</p></header>
+<section class="play">
+<div class="left"><canvas id="board" role="img" aria-label="A carrom board seen from above, with nineteen men in the middle and the striker near you"></canvas></div>
+<div class="right"><div class="chart"><span class="ay"><span id="ay1">7.0 m/s</span><b>Power</b><span id="ay0">1.0 m/s</span></span><canvas id="map" role="img" aria-label="A picture with aim from left to right and power from bottom to top. Bright dots are shots that sink many men, blue dots are shots that lose the striker."></canvas><span class="ax"><span id="ax0"></span><span id="ax1"></span><span id="ax2"></span></span></div>
+<p class="legend"><span>Men sunk</span><span id="key"></span><span><i class="foul"></i>striker lost</span></p><p id="note"></p></div>
+<div class="say"><p id="result" role="status">Pull on the board to aim, and let go.</p><p id="hand" role="status"></p></div>
+<div class="acts"><button type="button" class="main" id="go">Shoot</button><button type="button" id="best" disabled>Best break</button><button type="button" id="sure" disabled>Steadiest break</button><button type="button" id="near">Look 8 times closer</button><button type="button" id="whole" hidden>Whole picture</button><span id="close"></span></div>
+<div class="set"><label><span>Aim <b id="aimv"></b></span><input id="aim" type="range" min="-60" max="60" step="0.1"></label><label><span>Power <b id="powv"></b></span><input id="pow" type="range" min="1" max="7" step="0.1"></label><label><span>Striker <b id="posv"></b></span><input id="pos" type="range" min="-1" max="1" step="0.05"></label><div class="two"><button type="button" id="noise" aria-pressed="false">Sound</button><button type="button" id="link">Copy link</button></div></div>
+</section>
+<article>
+<h2>Why it looks like sparks</h2>
+<p>Hit softly and the picture is calm. Two shots that start almost the same end almost the same, so the colours come in smooth bands.</p>
+<p>Hit hard and it falls apart. The striker touches one man, that man touches two, and every touch makes a small difference bigger. Soon the dot next to a wonderful break is a poor one.</p>
+<p>Look 8 times closer, then again, then again. At 512 times, about half of the dots in the hard part still disagree with the dot next to them. That is why nobody can repeat a perfect break, however much they practise.</p>
+<h2>The picture caught me out</h2>
+<p>The first version had a bright streak on the left and nothing like it on the right. I liked that streak. I had already written that it was chaos.</p>
+<p>But with the striker in the middle, the board is the same on both sides, so the picture has to be a mirror image. The streak was a bug. When several men touched at nearly the same moment, my code dealt with them in the order of a list, and the list favoured one side.</p>
+<p>Now it works out who touches whom first. A shot and its mirror image end the same way every time, so with the striker in the middle I only play the left half and copy it.</p>
+<h2>What to do with your real board</h2>
+<p>With the striker in the middle, the best dot on the full picture sinks 6 men. (A phone plays fewer shots and may find another.) It is aimed 14.9 degrees off straight and hit almost as hard as I allow. But let your hand be off by up to one degree and the same shot sinks 1.9 on average, and one time in ten you lose the striker.</p>
+<p>The steadiest break is duller. Aim about 3 degrees off straight and hit it hard. It sinks 1.6 on average, and the striker goes in about once in 200.</p>
+<p>I have not tried it on a real board. My men do not spin, my cushions are all alike, and I chose the pocket size, the powder and the hardest shot myself. I also set the men a fifth of a millimetre apart. Set them tighter and the good spots move. So take it as a picture of how carrom behaves, not as coaching.</p>
+<footer><p>Sizes and weights of the men and the board are from Wikipedia's page on <a href="https://en.wikipedia.org/wiki/Carrom">carrom</a>. <a href="https://github.com/TringyTrongy/every-break">Code, tests and what I left out, on GitHub</a>.</p></footer>
+</article></main><noscript>This needs JavaScript to play the shots.</noscript><script type="module" src="src/app.js"></script></body></html>

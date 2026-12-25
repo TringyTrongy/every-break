@@ -16,6 +16,8 @@ Every opening shot in carrom, played to the end and turned into one picture. Aim
 
 ## What I found
 
+The full picture is 480 aims by 320 powers, so 153,600 shots. The best dot (14.875° off straight, 657.8 cm/s) sinks six. Aim 0.01° wider and the striker goes in. Aim 0.01° straighter and it sinks two.
+
 | | Aim | Sinks | With a hand off by up to 1° | Striker lost |
 |---|---|---|---|---|
 | Best dot, striker in the middle | 14.9° off straight, 6.6 m/s | 6 | 1.8 on average | 10% |
